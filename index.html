@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1-7 반장 & 부반장 투표</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-purple-100 min-h-screen flex items-center justify-center">
+
+  <div class="bg-white shadow-lg rounded-xl p-10 max-w-md w-full space-y-6 text-center">
+    <button onclick="startVoting()" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-full shadow-md transition">🚀 투표 시작</button>
+    <div id="votingDisabled" class="text-red-500 font-semibold">⚠️ 아직 선생님이 투표 시작을 안 했습니다.</div>
+    <h1 class="text-3xl font-bold text-gray-800">📢 1-7 투표</h1>
+    <p class="text-sm text-gray-500 mb-4">반장 · 부반장 찬반 투표 (1인 1회씩, 익명)</p>
+
+    <!-- 반장 -->
+    <div>
+      <h2 class="text-xl font-semibold text-blue-600 mb-2">반장 후보: 공채은</h2>
+      <div class="flex justify-center gap-4">
+        <button onclick="vote('president', 'yes')"
+                class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-full transition">👍 찬성</button>
+        <button onclick="vote('president', 'no')"
+                class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-full transition">👎 반대</button>
+      </div>
+    </div>
+
+    <!-- 부반장 -->
+    <div>
+      <h2 class="text-xl font-semibold text-purple-600 mb-2">부반장 후보: 송윤아</h2>
+      <div class="flex justify-center gap-4">
+        <button onclick="vote('vice', 'yes')"
+                class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-full transition">👍 찬성</button>
+        <button onclick="vote('vice', 'no')"
+                class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-full transition">👎 반대</button>
+      </div>
+    </div>
+
+    <!-- 버튼들 -->
+    <div class="space-y-2">
+      <button onclick="showResults()"
+              class="mt-6 bg-gray-800 hover:bg-gray-900 text-white px-6 py-3 rounded-xl shadow-lg transition">
+        📊 결과 집계 보기
+      </button>
+      <button onclick="resetVotes()"
+              class="bg-yellow-500 hover:bg-yellow-600 text-white px-6 py-2 rounded-xl shadow transition">
+        ♻️ 투표 초기화
+      </button>
+    </div>
+
+    <!-- 결과 출력 영역 -->
+    <div id="results" class="mt-4 text-left text-sm text-gray-600 hidden">
+      <!-- 결과 내용 동적으로 들어감 -->
+    </div>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>
